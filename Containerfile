@@ -4,8 +4,10 @@ MAINTAINER LSIT Systems <lsitops@lsit.ucsb.edu>
 
 USER root
 
-RUN pip install deepface gensim tensorflow-cpu
+RUN pip install deepface tensorflow-cpu
 
-RUN mamba install -y nltk networkx plotly pymupdf dlib spacy
+RUN mamba install -y gensim nltk networkx plotly pymupdf dlib spacy &&\
+    mamba clean -afy &&\
+    /usr/local/bin/fix-permissions "${CONDA_DIR}" || true
 
 USER $NB_USER
