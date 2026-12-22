@@ -39,7 +39,7 @@ pipeline {
                 stage('Test') {
                     steps {
                         container('podman') {
-                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME python -c "import dlib; import deepface; import gensim; import networkx; import nltk; import numpy; import pandas; import scipy; import spacy; import tensorflow"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME python -c "import dlib; import deepface; import gensim; import networkx; import nltk; import numpy; import matplotlib; import pandas; import scipy; import spacy; import seaborn; import tensorflow"'
                             sh 'podman run -d --name=$IMAGE_NAME --rm --pull=never -p 8888:8888 localhost/$IMAGE_NAME start-notebook.sh --NotebookApp.token="jenkinstest"'
                             sh 'sleep 10 && curl -v http://localhost:8888/lab?token=jenkinstest 2>&1 | grep -P "HTTP\\S+\\s200\\s+[\\w\\s]+\\s*$"'
                             sh 'curl -v http://localhost:8888/tree?token=jenkinstest 2>&1 | grep -P "HTTP\\S+\\s200\\s+[\\w\\s]+\\s*$"'
